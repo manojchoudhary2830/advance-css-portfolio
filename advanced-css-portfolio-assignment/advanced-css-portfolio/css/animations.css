@@ -1,0 +1,67 @@
+/* =========================================
+   ANIMATIONS.CSS
+   Keyframes, transitions, and reveal effects
+   ========================================= */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(247, 37, 133, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(247, 37, 133, 0.08);
+  }
+}
+
+.reveal {
+  animation: fade-in-up 0.65s ease-out both;
+}
+
+.reveal--delay-1 {
+  animation-delay: 120ms;
+}
+
+.reveal--delay-2 {
+  animation-delay: 240ms;
+}
+
+.reveal--delay-3 {
+  animation-delay: 360ms;
+}
+
+.profile-card__avatar {
+  animation: float 5s ease-in-out infinite;
+}
+
+.profile-card__badge {
+  animation: pulse-glow 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .profile-card__avatar,
+  .profile-card__badge {
+    animation: none;
+  }
+}
